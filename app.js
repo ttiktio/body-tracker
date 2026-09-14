@@ -28,6 +28,8 @@ function saveSettingsData(){
 function num(v){ return v === "" || v == null ? null : Number(v); }
 function fmt(v, digits=1){ return Number.isFinite(v) ? v.toFixed(digits) : "--"; }
 
+function fmtInches(v){ return Number.isFinite(v) ? String(Number(v.toFixed(3))) : "--"; }
+
 function calcBMI(weight, heightCm){
   if(!weight || !heightCm) return null;
   const m = heightCm/100;

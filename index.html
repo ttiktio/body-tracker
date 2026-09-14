@@ -11,7 +11,7 @@
   <meta name="description" content="บันทึกสัดส่วน ติดตามความเปลี่ยนแปลง และเรียนรู้วิธีวัดด้วยคู่มือร่างกาย 3D" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.svg" />
-  <link rel="stylesheet" href="./style.css?v=5" />
+  <link rel="stylesheet" href="./style.css?v=6" />
 </head>
 <body>
 <div class="app-shell">
@@ -123,14 +123,15 @@
         <div class="form-grid">
           <label><span data-i18n="date">Date</span><input id="date" type="date" required /></label>
           <label><span><span data-i18n="weight">Weight</span> (kg)</span><input id="weight" type="number" step="0.1" min="20" max="400" placeholder="92.4" required /></label>
-          <div class="measure-label"><label for="waist"><span><span data-i18n="waist">Waist</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="waist" data-i18n="where">Where?</button><input id="waist" type="number" step="0.1" min="8" max="120" placeholder="37.8" required /></div>
-          <div class="measure-label"><label for="neck"><span><span data-i18n="neck">Neck</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="neck" data-i18n="where">Where?</button><input id="neck" type="number" step="0.1" min="4" max="40" placeholder="15.4" required /></div>
-          <div class="female-only hidden measure-label"><label for="hip"><span><span data-i18n="hip">Hip</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="hip" data-i18n="where">Where?</button><input id="hip" type="number" step="0.1" min="8" max="120" placeholder="39.8" /></div>
-          <div class="measure-label"><label for="chest"><span><span data-i18n="chest">Chest</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="chest" data-i18n="where">Where?</button><input id="chest" type="number" step="0.1" min="8" max="120" placeholder="41.3" /></div>
-          <div class="measure-label"><label for="arm"><span><span data-i18n="arm">Arm</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="arm" data-i18n="where">Where?</button><input id="arm" type="number" step="0.1" min="4" max="40" placeholder="14.6" /></div>
-          <div class="measure-label"><label for="thigh"><span><span data-i18n="thigh">Thigh</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="thigh" data-i18n="where">Where?</button><input id="thigh" type="number" step="0.1" min="4" max="60" placeholder="23.2" /></div>
+          <div class="measure-label"><label for="waist"><span><span data-i18n="waist">Waist</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="waist" data-i18n="where">Where?</button><input id="waist" type="number" step="0.001" min="8" max="120" placeholder="37.8" required /></div>
+          <div class="measure-label"><label for="neck"><span><span data-i18n="neck">Neck</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="neck" data-i18n="where">Where?</button><input id="neck" type="number" step="0.001" min="4" max="40" placeholder="15.4" required /></div>
+          <div class="female-only hidden measure-label"><label for="hip"><span><span data-i18n="hip">Hip</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="hip" data-i18n="where">Where?</button><input id="hip" type="number" step="0.001" min="8" max="120" placeholder="39.8" /></div>
+          <div class="measure-label"><label for="chest"><span><span data-i18n="chest">Chest</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="chest" data-i18n="where">Where?</button><input id="chest" type="number" step="0.001" min="8" max="120" placeholder="41.3" /></div>
+          <div class="measure-label"><label for="arm"><span><span data-i18n="arm">Arm</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="arm" data-i18n="where">Where?</button><input id="arm" type="number" step="0.001" min="4" max="40" placeholder="14.6" /></div>
+          <div class="measure-label"><label for="thigh"><span><span data-i18n="thigh">Thigh</span> (in)</span></label><button type="button" class="where-btn" data-show-guide="thigh" data-i18n="where">Where?</button><input id="thigh" type="number" step="0.001" min="4" max="60" placeholder="23.2" /></div>
         </div>
 
+        <button id="openTapeHelper" class="tape-shortcut" type="button"><span aria-hidden="true">↔</span><span data-i18n="tapeShortcut">Need help reading 1/8-inch marks?</span></button>
         <div class="calc-preview">
           <div><span data-i18n="estimatedBodyFat">Estimated body fat</span><strong id="previewBodyFat">--%</strong></div>
           <div><span data-i18n="leanMass">Lean mass</span><strong id="previewLeanMass">-- kg</strong></div>
@@ -140,6 +141,31 @@
         <button type="submit" class="primary big" data-i18n="saveMeasurement">Save measurement</button>
       </form>
       </div>
+      <section id="tapeHelper" class="section-card tape-helper" aria-labelledby="tapeTitle">
+        <div class="tape-heading">
+          <div><div class="eyebrow" data-i18n="tapeEyebrow">READ YOUR TAPE</div><h2 id="tapeTitle" data-i18n="tapeTitle">Tape measure helper</h2><p data-i18n="tapeIntro">Slide the ruler until the mark matches your real tape.</p></div>
+          <span class="tape-unit-badge" data-i18n="tapeStepBadge">1/8 inch per mark</span>
+        </div>
+        <div class="tape-readout">
+          <div><span class="tape-value-label" data-i18n="tapeReading">On your tape</span><output class="tape-mixed" aria-live="off"><strong id="tapeWholeReadout">39</strong><span id="tapeFractionReadout">2/8</span><small data-i18n="inches">in</small></output></div>
+          <span class="tape-equals" aria-hidden="true">=</span>
+          <div><span class="tape-value-label" data-i18n="tapeDecimalLabel">Decimal for calculation</span><output class="tape-decimal" aria-live="off"><strong id="tapeDecimalReadout">39.25</strong><small data-i18n="inches">in</small></output></div>
+        </div>
+        <div class="tape-window">
+          <div id="tapeScroll" class="tape-scroll" dir="ltr" role="slider" tabindex="0" aria-labelledby="tapeTitle" aria-describedby="tapeScaleNote" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="120" aria-valuenow="39.25">
+            <div id="tapeTrack" class="tape-track" aria-hidden="true"></div>
+          </div>
+          <div class="tape-pointer" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="tape-nudge-row"><button id="tapePrevious" type="button" class="secondary">− 1/8</button><p id="tapeEquation">39 + (2 ÷ 8) = 39.25</p><button id="tapeNext" type="button" class="secondary">+ 1/8</button></div>
+        <p class="tape-scale-note" id="tapeScaleNote" data-i18n="tapeScaleNote">One inch has 8 spaces. Each small mark adds 0.125 in. The screen is enlarged for reading, not for measuring your body.</p>
+        <div class="tape-jump">
+          <label for="tapeWhole"><span data-i18n="tapeWholeLabel">Whole-inch number</span><input id="tapeWhole" type="number" inputmode="numeric" min="0" max="120" step="1" value="39" /></label>
+          <label for="tapeEighths"><span data-i18n="tapeFractionLabel">Small marks after it</span><select id="tapeEighths" class="select full"><option value="0">0/8</option><option value="1">1/8</option><option value="2" selected>2/8</option><option value="3">3/8</option><option value="4">4/8</option><option value="5">5/8</option><option value="6">6/8</option><option value="7">7/8</option></select></label>
+        </div>
+        <div class="tape-apply-row"><label for="tapeTarget"><span data-i18n="tapeTargetLabel">Use for</span><select id="tapeTarget" class="select full"><option value="waist" data-i18n="waist">Waist</option><option value="neck" data-i18n="neck">Neck</option><option value="hip" data-i18n="hip">Hip</option><option value="chest" data-i18n="chest">Chest</option><option value="arm" data-i18n="arm">Arm</option><option value="thigh" data-i18n="thigh">Thigh</option></select></label><button id="tapeApply" class="primary" type="button">Use 39.25 in</button></div>
+        <p id="tapeFeedback" class="tape-feedback" role="status" aria-live="polite"></p>
+      </section>
     </section>
 
     <section id="historyPage" class="page">
@@ -197,18 +223,19 @@
     <input id="editId" type="hidden" />
     <label><span data-i18n="date">Date</span><input id="editDate" type="date" /></label>
     <label><span><span data-i18n="weight">Weight</span> (kg)</span><input id="editWeight" type="number" step="0.1" /></label>
-    <label><span><span data-i18n="waist">Waist</span> (in)</span><input id="editWaist" type="number" step="0.1" /></label>
-    <label><span><span data-i18n="neck">Neck</span> (in)</span><input id="editNeck" type="number" step="0.1" /></label>
-    <label id="editHipWrap" class="hidden"><span><span data-i18n="hip">Hip</span> (in)</span><input id="editHip" type="number" step="0.1" /></label>
-    <label><span><span data-i18n="chest">Chest</span> (in)</span><input id="editChest" type="number" step="0.1" /></label>
-    <label><span><span data-i18n="arm">Arm</span> (in)</span><input id="editArm" type="number" step="0.1" /></label>
-    <label><span><span data-i18n="thigh">Thigh</span> (in)</span><input id="editThigh" type="number" step="0.1" /></label>
+    <label><span><span data-i18n="waist">Waist</span> (in)</span><input id="editWaist" type="number" step="0.001" /></label>
+    <label><span><span data-i18n="neck">Neck</span> (in)</span><input id="editNeck" type="number" step="0.001" /></label>
+    <label id="editHipWrap" class="hidden"><span><span data-i18n="hip">Hip</span> (in)</span><input id="editHip" type="number" step="0.001" /></label>
+    <label><span><span data-i18n="chest">Chest</span> (in)</span><input id="editChest" type="number" step="0.001" /></label>
+    <label><span><span data-i18n="arm">Arm</span> (in)</span><input id="editArm" type="number" step="0.001" /></label>
+    <label><span><span data-i18n="thigh">Thigh</span> (in)</span><input id="editThigh" type="number" step="0.001" /></label>
     <div class="dialog-actions"><button value="cancel" class="secondary" data-i18n="cancel">Cancel</button><button id="saveEditBtn" value="default" class="primary" data-i18n="save">Save</button></div>
   </form>
 </dialog>
 
-<script src="./app.js?v=5"></script>
-<script src="./units.js?v=5"></script>
-<script src="./studio.js?v=5"></script>
+<script src="./app.js?v=6"></script>
+<script src="./units.js?v=6"></script>
+<script src="./studio.js?v=6"></script>
+<script src="./tape.js?v=6"></script>
 </body>
 </html>

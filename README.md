@@ -4,6 +4,7 @@
 
 ## Features
 - บันทึก Weight, Waist, Neck, Hip, Chest, Arm, Thigh
+- ตัวช่วยอ่านสายวัดแบบเลื่อนซ้าย–ขวา ขีดละ 1/8 นิ้ว แปลงเป็นทศนิยมและใส่ในช่องสัดส่วนที่เลือก
 - คำนวณ BMI
 - ประมาณ % Body Fat ด้วย U.S. Navy formula
 - คำนวณ Lean Mass / Fat Mass
@@ -35,10 +36,17 @@ The default measurement guide uses the owner's supplied anatomy illustration, di
 
 This is a front-view illustration rather than a rotatable 3D model. The current page does not import WebGL code or precache its mesh/library. The reference JPEG is about 339 KB. If the image fails to load, its overlay is hidden, the written instructions remain usable, and a retry button appears.
 
-Existing local data, Thai/English, height in cm, circumferences in inches, weight in kg, history editing, charts, backups, and PWA functionality are retained. The high-DPI chart height fix remains. Cache version 5 loads the new image guide.
+Existing local data, Thai/English, height in cm, circumferences in inches, weight in kg, history editing, charts, backups, and PWA functionality are retained. The high-DPI chart height fix remains.
+
+## Tape measure helper
+
+Open Add measurement and use the helper below the form, or its shortcut above the calculation preview. Drag the tape horizontally to match a reading, use the ±1/8 buttons, or enter the whole-inch number and choose one of the eight fraction marks. For example, `39 2/8` becomes `39.25 in`; `39 1/8` becomes `39.125 in`. The ruler supports 0–120 inches and keyboard arrows, Page Up/Down, and Home/End. It is enlarged for reading a real tape, not calibrated for physically measuring objects on the screen.
+
+Choose a circumference field and apply the decimal value, then save the measurement using the existing form. The helper respects each field's range and the female-only hip field. Circumference inputs, home/history values, and chart summaries retain up to three decimal places. Cache version 6 includes the helper for offline use.
 
 ### Checks
 
-- `node --check app.js`, `node --check units.js`, `node --check studio.js`, `node --check sw.js` — active JavaScript syntax checks.
+- `node --check app.js`, `node --check units.js`, `node --check studio.js`, `node --check tape.js`, `node --check sw.js` — active JavaScript syntax checks.
+- `node tools/check-tape.cjs` verifies all eighth-inch conversions, inch boundaries, and invalid readings.
 - Image provenance and earlier model licenses: [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md).
 - `node tools/check-guide.mjs` validates the retained, inactive 3D mesh; it is not a test of the current image-based interface.

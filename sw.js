@@ -1,7 +1,7 @@
-const CACHE = 'body-tracker-v5-anatomy';
+const CACHE = 'body-tracker-v6-tape';
 const ASSETS = [
-  './', './index.html', './style.css?v=5', './app.js?v=5', './units.js?v=5',
-  './studio.js?v=5', './assets/anatomy-reference.jpg', './manifest.json',
+  './', './index.html', './style.css?v=6', './app.js?v=6', './units.js?v=6',
+  './studio.js?v=6', './tape.js?v=6', './assets/anatomy-reference.jpg', './manifest.json',
   './icon-192.svg', './icon-512.svg'
 ];
 self.addEventListener('install', event => {
