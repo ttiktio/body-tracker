@@ -83,7 +83,7 @@
     else if(arr.length===1)$('chartSummary').textContent=`${meta.label}: ${format(arr[0].value)} ${meta.unit}`;else $('chartSummary').textContent=t('noData');
   };
 
-  deleteMeasurement=function(id){if(!confirm(t('confirmDeleteOne')))return;measurements=measurements.filter(x=>x.id!==id);saveMeasurements();renderHistory();renderHome()};
+  deleteMeasurement=function(id){if(!confirm(t('confirmDeleteOne')))return;measurements=measurements.filter(x=>x.id!==id);saveMeasurements();refreshMeasurementViews()};
   window.deleteMeasurement=deleteMeasurement;
 
   function updateGuide(part){
@@ -128,7 +128,7 @@
 
   $('saveSettings').addEventListener('click',e=>{
     e.stopImmediatePropagation();e.preventDefault();const height=num($('height').value);if(!height){alert(t('heightRequired'));return}
-    settings={height,sex:$('sex').value};saveSettingsData();updateFemaleFields();updateGuide(selectedGuide);alert(t('settingsSaved'));renderHome();
+    settings={height,sex:$('sex').value};saveSettingsData();updateFemaleFields();updateGuide(selectedGuide);alert(t('settingsSaved'));refreshMeasurementViews();
   },true);
 
   $('measurementForm').addEventListener('submit',e=>{
@@ -137,7 +137,7 @@
   },true);
 
   $('deleteAllBtn').addEventListener('click',e=>{
-    e.stopImmediatePropagation();e.preventDefault();if(!confirm(t('confirmDeleteAll')))return;measurements=[];saveMeasurements();renderHome();renderHistory();alert(t('allDeleted'));
+    e.stopImmediatePropagation();e.preventDefault();if(!confirm(t('confirmDeleteAll')))return;measurements=[];saveMeasurements();refreshMeasurementViews();alert(t('allDeleted'));
   },true);
 
   $('importInput').addEventListener('change',async e=>{

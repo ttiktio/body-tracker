@@ -218,6 +218,12 @@ function renderMainChart(){
   }
 }
 
+function refreshMeasurementViews(){
+  renderHome();
+  renderHistory();
+  renderMainChart();
+}
+
 function drawChart(canvas, metric, range){
   const ctx=canvas.getContext("2d");
   const dpr=window.devicePixelRatio||1;
@@ -311,8 +317,7 @@ function deleteMeasurement(id){
   if(!confirm("ลบรายการนี้ใช่ไหม?")) return;
   measurements=measurements.filter(x=>x.id!==id);
   saveMeasurements();
-  renderHistory();
-  renderHome();
+  refreshMeasurementViews();
 }
 
 window.openEdit=openEdit;
@@ -363,8 +368,7 @@ $("saveEditBtn").addEventListener("click",e=>{
   };
   saveMeasurements();
   $("editDialog").close();
-  renderHistory();
-  renderHome();
+  refreshMeasurementViews();
 });
 
 function renderSettings(){
@@ -380,7 +384,7 @@ $("saveSettings").addEventListener("click",()=>{
   saveSettingsData();
   updateFemaleFields();
   alert("บันทึกการตั้งค่าแล้ว");
-  renderHome();
+  refreshMeasurementViews();
 });
 
 $("exportBtn").addEventListener("click",()=>{
@@ -412,7 +416,7 @@ $("importInput").addEventListener("change",async e=>{
     saveSettingsData();
     alert("นำเข้าข้อมูลสำเร็จ");
     renderSettings();
-    renderHome();
+    refreshMeasurementViews();
   }catch{
     alert("ไฟล์ backup ไม่ถูกต้อง");
   }
@@ -423,7 +427,7 @@ $("deleteAllBtn").addEventListener("click",()=>{
   if(!confirm("ลบข้อมูลการวัดทั้งหมด? การกระทำนี้ย้อนกลับไม่ได้")) return;
   measurements=[];
   saveMeasurements();
-  renderHome();
+  refreshMeasurementViews();
   alert("ลบข้อมูลทั้งหมดแล้ว");
 });
 
