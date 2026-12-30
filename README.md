@@ -30,11 +30,13 @@
 ## Important
 ค่า Body Fat เป็นค่าประมาณ ไม่ใช่ผลตรวจทางการแพทย์
 
-## Anatomy image guide
+## Measurement guide
 
-The default measurement guide uses the owner's supplied anatomy illustration, displayed at 74% opacity on a pale background. A CSS display crop suppresses peripheral organ labels. The original image is preserved unchanged. The view highlights one tape location at a time for neck, chest, waist, hip, upper arm, or thigh. Select a chip, tap a landmark, or focus a measurement field to update it. Zoom controls enlarge the selected area up to 2× and reset to the full body. Female settings move the waist marker to the natural waist.
+The guide opens on a rotatable 3D mannequin with a tape drawn around the selected spot: neck, chest, waist, hip, upper arm, or thigh. Drag sideways to rotate (vertical drags still scroll the page), use Front / Side / Back, zoom up to 2×, or tap the body to pick a spot. With the canvas focused, Left/Right rotate and Home returns to the front. The figure follows the sex chosen in Settings; female settings move the waist tape to the natural waist. It is a reference figure and does not change with your measurements.
 
-This is a front-view illustration rather than a rotatable 3D model. The current page does not import WebGL code or precache its mesh/library. The reference JPEG is about 339 KB. If the image fails to load, its overlay is hidden, the written instructions remain usable, and a retry button appears.
+A switch shows the owner's anatomy illustration instead, and the choice is remembered on the device. If WebGL or the model is unavailable, the guide falls back to the illustration. Three.js and the model (about 375 KB) load only when the guide comes on screen, and the service worker caches them for offline use.
+
+The mannequin is sculpted by `tools/build-mannequin.py` with Blender's Python module: `pip install bpy numpy`, then `python tools/build-mannequin.py`. Add `--preview DIR` to render it without replacing the asset.
 
 Existing local data, Thai/English, height in cm, circumferences in inches, weight in kg, history editing, charts, backups, and PWA functionality are retained. The high-DPI chart height fix remains.
 
@@ -46,7 +48,7 @@ Choose a circumference field and apply the decimal value, then save the measurem
 
 ### Checks
 
-- `node --check app.js`, `node --check units.js`, `node --check studio.js`, `node --check tape.js`, `node --check sw.js` — active JavaScript syntax checks.
+- `node --check app.js`, `node --check units.js`, `node --check studio.js`, `node --check body3d.js`, `node --check tape.js`, `node --check sw.js` — active JavaScript syntax checks.
 - `node tools/check-tape.cjs` verifies all eighth-inch conversions, inch boundaries, and invalid readings.
 - Image provenance and earlier model licenses: [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md).
-- `node tools/check-guide.mjs` validates the retained, inactive 3D mesh; it is not a test of the current image-based interface.
+- `node tools/check-guide.mjs` validates the mannequin mesh and that all 12 tapes (6 spots × 2 figures) sit on the body at plausible sizes.

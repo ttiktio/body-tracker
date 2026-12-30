@@ -1,7 +1,8 @@
-const CACHE = 'body-tracker-v7-chart-refresh';
+const CACHE = 'body-tracker-v8-3d-mannequin';
 const ASSETS = [
-  './', './index.html', './style.css?v=6', './app.js?v=7', './units.js?v=7',
-  './studio.js?v=6', './tape.js?v=6', './assets/anatomy-reference.jpg', './manifest.json',
+  './', './index.html', './style.css?v=8', './app.js?v=7', './units.js?v=8',
+  './studio.js?v=8', './tape.js?v=6', './assets/anatomy-reference.jpg', './manifest.json',
+  './body3d.js', './vendor/three.module.js', './vendor/OrbitControls.js', './assets/mannequin.glb',
   './icon-192.svg', './icon-512.svg'
 ];
 self.addEventListener('install', event => {
