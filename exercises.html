@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#101512" />
+  <title>ท่าออกกำลังกายแยกส่วน — Body Tracker</title>
+  <meta name="description" content="ดูท่าออกกำลังกายแยกตามส่วนของร่างกายบนหุ่น 3D หมุนดูได้ พร้อมไฮไลท์กล้ามเนื้อที่ทำงาน" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <link rel="stylesheet" href="./exercises.css?v=1" />
+</head>
+<body>
+<header class="top">
+  <h1>ท่าออกกำลังกาย</h1>
+  <a href="./index.html">← บันทึกสัดส่วน</a>
+</header>
+<main>
+  <nav class="parts" id="parts" aria-label="ส่วนของร่างกาย"></nav>
+  <div class="picks" id="picks" role="group" aria-label="ท่าในส่วนนี้"></div>
+  <div class="studio">
+    <section class="stage" aria-label="หุ่นสาธิตท่า">
+      <canvas id="canvas" tabindex="0" role="img" aria-label="หุ่น 3D สาธิตท่า ใช้ปุ่มลูกศรซ้ายขวาเพื่อหมุน"></canvas>
+      <p class="phase" id="phase" aria-hidden="true"></p>
+      <button class="found" id="found" type="button" hidden></button>
+      <p class="status" id="status" role="status">กำลังโหลดหุ่น 3D…</p>
+      <div class="controls">
+        <button id="play" class="play" type="button" aria-label="หยุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="เลื่อนดูจังหวะของท่า" />
+        <button id="slow" type="button" aria-pressed="false">ช้า ½</button>
+        <div class="views" role="group" aria-label="มุมมอง"><button type="button" data-view="0">หน้า</button><button type="button" data-view="90">ข้าง</button><button type="button" data-view="180">หลัง</button></div>
+      </div>
+    </section>
+    <article class="guide" aria-live="polite">
+      <h2 id="name"></h2>
+      <p class="english" id="english" lang="en"></p>
+      <dl class="facts"><div><dt>อุปกรณ์</dt><dd id="gear"></dd></div><div><dt>เริ่มที่</dt><dd id="dose"></dd></div></dl>
+      <h3>กล้ามเนื้อที่ทำงาน</h3>
+      <ul class="muscles" id="muscles"></ul>
+      <h3>วิธีทำ</h3>
+      <ol id="steps"></ol>
+      <h3>จุดที่มักพลาด</h3>
+      <ul class="avoid" id="avoid"></ul>
+    </article>
+  </div>
+  <p class="note">ลากหุ่นเพื่อหมุน หรือแตะกล้ามเนื้อเพื่อดูชื่อ ภาพเป็นแบบจำลองเพื่อเรียนรู้ท่า เริ่มจากน้ำหนักเบา หยุดเมื่อเจ็บ และถ้ามีอาการบาดเจ็บหรือโรคประจำตัวควรปรึกษาผู้เชี่ยวชาญก่อน</p>
+</main>
+<script type="module" src="./exercises.js?v=1"></script>
+</body>
+</html>

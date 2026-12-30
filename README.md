@@ -38,6 +38,16 @@ A switch shows the owner's anatomy illustration instead, and the choice is remem
 
 The mannequin is sculpted by `tools/build-mannequin.py` with Blender's Python module: `pip install bpy numpy`, then `python tools/build-mannequin.py`. Add `--preview DIR` to render it without replacing the asset.
 
+## Exercise guide
+
+`exercises.html` (linked from the tracker's header, in Thai) shows 24 exercises in seven body parts on an animated 3D figure. Primary muscles are red and assisting muscles orange. Drag to rotate, scrub or slow the rep, or tap a muscle to see its name and jump to exercises for it. `exercises.html#squat` links straight to one exercise.
+
+- `exercises-data.js` holds the text, muscles, and the two end poses of every rep. `figure3d.js` turns poses into joint rotations with two-bone IK, so planted hands and feet stay put. `exercise-stage.js` draws the scene and equipment.
+- `assets/figure.glb` is built from `mannequin.glb` by `python tools/build-figure.py` (Blender's Python module).
+- `node tools/check-exercises.mjs` checks the content and samples 21 poses per exercise: reach, planted feet, bone lengths, floor, and level bars.
+
+Movements are simplified for teaching and are not a substitute for coaching or medical advice.
+
 Existing local data, Thai/English, height in cm, circumferences in inches, weight in kg, history editing, charts, backups, and PWA functionality are retained. The high-DPI chart height fix remains.
 
 ## Tape measure helper
