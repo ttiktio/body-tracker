@@ -11,7 +11,7 @@
   <meta name="description" content="บันทึกสัดส่วน ติดตามความเปลี่ยนแปลง และเรียนรู้วิธีวัดด้วยคู่มือร่างกาย 3D" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.svg" />
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./style.css?v=9" />
 </head>
 <body>
 <div class="app-shell">
@@ -20,6 +20,7 @@
       <a class="brand" href="./" aria-label="Body Tracker"><span class="brand-mark" aria-hidden="true">b.</span><span>body<span class="brand-light">tracker</span><small>PERSONAL BODY JOURNAL</small></span></a>
     </div>
     <div class="top-actions">
+      <a class="ghost exercises-link" href="./exercises.html" data-i18n="exercisesLink">Exercises</a>
       <button id="langToggle" class="ghost lang-toggle" type="button" aria-label="Switch language">EN</button>
       <button id="installBtn" class="ghost hidden" type="button" data-i18n="install">Install</button>
     </div>
@@ -69,17 +70,24 @@
         <div class="section-head guide-head">
           <div>
             <h2 data-i18n="measurementGuide">Measurement Guide</h2>
-            <p class="guide-subtitle" data-i18n="guideSubtitle">Tap a body part, then rotate the model.</p>
+            <p class="guide-subtitle" id="guideSubtitle" data-i18n="model3dSubtitle">Turn the figure to see the tape from every side.</p>
           </div>
-          <span class="guide-badge" data-i18n="anatomyBadge">ANATOMY</span>
+          <div class="guide-switch" role="group" aria-label="Guide type">
+            <button type="button" data-guide-mode="3d" aria-pressed="true" data-i18n="guide3d">3D model</button>
+            <button type="button" data-guide-mode="image" aria-pressed="false" data-i18n="guideImage">Anatomy</button>
+          </div>
         </div>
 
         <div class="body-guide-layout">
-          <div class="body-stage anatomy-stage" id="anatomyGuide" data-part="waist" data-sex="male" role="group" aria-label="Anatomy measurement guide">
-            <div class="stage-header"><span data-i18n="anatomyModel">ANATOMY GUIDE</span><span id="stagePartLabel">WAIST</span></div>
+          <div class="body-stage anatomy-stage" id="anatomyGuide" data-part="waist" data-sex="male" data-mode="3d" role="group" aria-label="Anatomy measurement guide">
+            <div class="stage-header"><span id="stageTitle" data-i18n="model3dTitle">3D GUIDE</span><span id="stagePartLabel">WAIST</span></div>
+            <div class="model-viewport" id="modelViewport">
+              <canvas id="bodyCanvas" tabindex="0" role="img" aria-label="Rotatable 3D mannequin"></canvas>
+              <span id="modelCallout" class="model-callout" aria-hidden="true">Waist</span>
+            </div>
             <div class="anatomy-viewport" id="anatomyViewport">
               <div class="anatomy-figure" id="anatomyFigure">
-                <img id="anatomyImage" src="./assets/anatomy-reference.jpg" width="1008" height="1792" alt="Full-body anatomical illustration" draggable="false" decoding="async" />
+                <img id="anatomyImage" src="./assets/anatomy-reference.jpg" width="1008" height="1792" alt="Full-body anatomical illustration" draggable="false" decoding="async" loading="lazy" />
                 <svg id="anatomyOverlay" viewBox="0 0 1008 1792" aria-hidden="true" focusable="false">
                   <ellipse id="tapeBack" fill="none" stroke="#13786c" stroke-width="5" stroke-dasharray="9 7" opacity=".55" />
                   <ellipse id="tapeBand" fill="#3bc7af" fill-opacity=".12" stroke="none" />
@@ -91,10 +99,11 @@
                 <div id="anatomyHotspots"></div>
               </div>
             </div>
-            <div id="modelStatus" class="model-status" role="status" aria-live="polite"><span class="loader"></span><span id="modelStatusText" data-i18n="loadingModel">Loading anatomy illustration…</span><button id="retryModel" class="secondary hidden" type="button" data-i18n="retryModel">Try again</button></div>
-            <div class="anatomy-controls" role="group" aria-label="Image zoom">
-              <span data-i18n="anatomyHint">Select a measurement to see the tape position</span>
-              <div><button id="anatomyZoomOut" type="button" aria-label="Zoom out">−</button><button id="anatomyZoomReset" type="button" aria-label="Reset zoom">1×</button><button id="anatomyZoomIn" type="button" aria-label="Zoom in">+</button></div>
+            <div id="modelStatus" class="model-status" role="status" aria-live="polite"><span class="loader"></span><span id="modelStatusText" data-i18n="loading3d">Loading 3D mannequin…</span><button id="retryModel" class="secondary hidden" type="button" data-i18n="retryModel">Try again</button></div>
+            <div class="anatomy-controls">
+              <span id="guideHint" data-i18n="model3dHint">Drag sideways to rotate, tap the body to pick a spot</span>
+              <div class="view-buttons" id="viewButtons" role="group" aria-label="Viewing angle"><button type="button" data-view="front" aria-pressed="true" data-i18n="viewFront">Front</button><button type="button" data-view="side" aria-pressed="false" data-i18n="viewSide">Side</button><button type="button" data-view="back" aria-pressed="false" data-i18n="viewBack">Back</button></div>
+              <div class="zoom-buttons" role="group" aria-label="Zoom"><button id="anatomyZoomOut" type="button" aria-label="Zoom out">−</button><button id="anatomyZoomReset" type="button" aria-label="Reset zoom">1×</button><button id="anatomyZoomIn" type="button" aria-label="Zoom in">+</button></div>
             </div>
           </div>
           <div class="guide-info">
@@ -234,8 +243,8 @@
 </dialog>
 
 <script src="./app.js?v=7"></script>
-<script src="./units.js?v=7"></script>
-<script src="./studio.js?v=6"></script>
+<script src="./units.js?v=9"></script>
+<script src="./studio.js?v=8"></script>
 <script src="./tape.js?v=6"></script>
 </body>
 </html>
